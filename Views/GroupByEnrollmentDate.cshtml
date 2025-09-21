@@ -1,0 +1,27 @@
+﻿@model IEnumerable<ContosoUniversity.ViewModels.EnrollmentDateGroup>
+@{
+    ViewData["Title"] = "Students by Enrollment Date";
+}
+<h1>Students by Enrollment Date</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Enrollment Date</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.EnrollmentDate.ToShortDateString()</td>
+                <td>@row.StudentCount</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to Students</a>
+</p>

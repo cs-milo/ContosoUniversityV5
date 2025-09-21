@@ -1,0 +1,63 @@
+@model IEnumerable<ContosoUniversity.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+    var currentSort = (string?)ViewData["CurrentSort"] ?? "";
+    var nameSort = (string?)ViewData["NameSort"] ?? "";
+    var dateSort = (string?)ViewData["DateSort"] ?? "";
+    var currentFilter = (string?)ViewData["CurrentFilter"] ?? "";
+    var page = (int)(ViewData["Page"] ?? 1);
+    var totalPages = (int)(ViewData["TotalPages"] ?? 1);
+}
+<h1>Students</h1>
+
+<form method="get" class="row g-2 mb-3" role="search">
+  <div class="col-auto">
+    <input class="form-control" type="text" name="search" value="@currentFilter" placeholder="Search name..." aria-label="Search students" />
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-outline-primary">Search</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+  </div>
+</form>
+
+<p><a class="btn btn-primary" asp-action="Create">Create New</a></p>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>
+        <a asp-action="Index" asp-route-sort="@nameSort" asp-route-search="@currentFilter">Last Name</a>
+      </th>
+      <th>First Name</th>
+      <th>
+        <a asp-action="Index" asp-route-sort="@dateSort" asp-route-search="@currentFilter">Enrollment Date</a>
+      </th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  @foreach (var s in Model)
+  {
+    <tr>
+      <td>@s.LastName</td>
+      <td>@s.FirstMidName</td>
+      <td>@s.EnrollmentDate.ToShortDateString()</td>
+      <td>
+        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@s.ID">Edit</a>
+        <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@s.ID">Details</a>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>
+
+<nav>
+  <ul class="pagination">
+    @for (int i = 1; i <= totalPages; i++)
+    {
+        <li class="page-item @(i == page ? "active" : "")">
+          <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-sort="@currentSort" asp-route-search="@currentFilter">@i</a>
+        </li>
+    }
+  </ul>
+</nav>
